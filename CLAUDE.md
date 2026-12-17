@@ -78,8 +78,8 @@ for iOS: check with
 | Add a dot | click empty space | tap empty space |
 | Move a dot | drag it | drag it |
 | Delete a dot | right-click or Control-click | long-press |
-| Pan the view | Option-drag | two-finger drag |
-| Zoom | scroll, or pinch | pinch |
+| Pan the view | two-finger trackpad scroll, or Option-drag | two-finger drag |
+| Zoom | pinch, or a mouse wheel | pinch |
 | Rotate | twist | twist |
 | Reset the view | "Reset view" button | "Reset view" button |
 

@@ -17,7 +17,8 @@ Each is registered under both names. Ask the control plane for `dots` to get any
 - **`dots`**: click or tap to add a dot, drag one to move it, and right-click,
   Control-click, or long-press one to delete it. It emits every dot's position in the
   unit square. In tributaries-app it lies over whatever tab is showing. Its view pans
-  (Option-drag, or a two-finger drag), zooms (scroll or pinch), and rotates (twist), for
+  (a two-finger scroll or drag, or Option-drag), zooms (pinch, or a mouse wheel), and
+  rotates (twist), for
   lining it up with what's beneath; this doesn't change the positions it emits. Its
   settings are `rate_hz` and `radius_px`. Reset deletes every dot.
 - **`plot`**: draws each ID's position as a dot in the ID's color. Its settings are

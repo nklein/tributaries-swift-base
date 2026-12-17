@@ -17,8 +17,8 @@ let dotsHint = "click to add a dot · drag to move it · right-click to delete i
 /// - Click or tap empty space to add a dot, and drag a dot to move it.
 /// - Right-click or Control-click deletes on a Mac; a long press on iPad.
 /// - The view pans, zooms, and rotates for display only, so it can be lined up
-///   with what's beneath: Option-drag or a two-finger drag pans, scroll or pinch
-///   zooms, and a two-finger twist rotates. Clicks go through the inverse, so
+///   with what's beneath: a two-finger scroll or drag, or Option-drag, pans;
+///   pinch or a mouse wheel zooms; and a two-finger twist rotates. Clicks go through the inverse, so
 ///   positions stay in the dots' own unit square. "Reset view" goes back.
 ///
 /// Not double-click: clicking a dot and quickly grabbing it again would count.

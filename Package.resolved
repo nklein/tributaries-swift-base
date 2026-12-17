@@ -1,5 +1,5 @@
 {
-  "originHash" : "31844f34076290b5e9f0d69e34047c300f3167b83f2befdcd040615a9984978d",
+  "originHash" : "3318d2836262555c50ad45274ef185009e3664c54b6162b80b604d5719b35d26",
   "pins" : [
     {
       "identity" : "buf.bufbuild_protovalidate_apple_swift",
@@ -30,7 +30,7 @@
       "kind" : "registry",
       "location" : "",
       "state" : {
-        "version" : "2.5.0-20261211223134-5cd4ed1fd65f.1"
+        "version" : "2.5.0-00000000000000-90a2b50325b2.1"
       }
     },
     {
@@ -245,8 +245,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/nklein/tributaries-swift-kit.git",
       "state" : {
-        "branch" : "develop",
-        "revision" : "73c051795e563942fd29767dcacfdc1d8a1bea16"
+        "revision" : "f0ec1104537a0071653dcd69ee4cb9ea983ccb7c",
+        "version" : "0.5.20261217"
       }
     }
   ],

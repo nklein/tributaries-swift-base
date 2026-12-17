@@ -12,7 +12,7 @@ let package = Package(
         // The protocol: serving, registering, subscribing. It brings the generated
         // protocol code from the Buf Schema Registry, which
         // .swiftpm/configuration/registries.json tells SwiftPM how to find.
-        .package(url: "https://github.com/nklein/tributaries-swift-kit.git", branch: "develop"),
+        .package(url: "https://github.com/nklein/tributaries-swift-kit.git", exact: "0.5.20261217"),
         .package(url: "https://github.com/apple/swift-argument-parser.git", from: "1.5.0"),
         .package(url: "https://github.com/apple/swift-log.git", from: "1.6.0"),
     ],

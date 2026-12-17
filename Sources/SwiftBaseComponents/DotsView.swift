@@ -201,7 +201,9 @@ struct DotsCanvas: View {
             context.stroke(square, with: .color(.white.opacity(0.25)), style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
         }
         if model.isEmpty {
-            drawHint(dotsHint, in: &context, size: size)
+            // Near the top, clear of the hint of whatever tab it's over, which is
+            // in the middle.
+            drawHint(dotsHint, in: &context, size: size, y: 24)
         }
         for dot in model.positions {
             let p = screen(dot.x, dot.y, size: size)

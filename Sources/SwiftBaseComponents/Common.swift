@@ -11,10 +11,12 @@ func monotonicNow() -> Double {
 let hintColor = Color(white: 0.5)
 
 /// A hint centered in a view, such as "waiting for frames".
-func drawHint(_ text: String, in context: inout GraphicsContext, size: CGSize) {
+/// Draws `text` centered across the view: in the middle, or with `y`, that far
+/// from the top.
+func drawHint(_ text: String, in context: inout GraphicsContext, size: CGSize, y: CGFloat? = nil) {
     context.draw(
         Text(text).font(.system(size: 12)).foregroundStyle(hintColor),
-        at: CGPoint(x: size.width / 2, y: size.height / 2)
+        at: CGPoint(x: size.width / 2, y: y ?? size.height / 2)
     )
 }
 

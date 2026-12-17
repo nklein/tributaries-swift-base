@@ -23,6 +23,21 @@ public struct Trails: Sendable {
         (points[id] ?? []).map { ($0.x, $0.y) }
     }
 
+    /// The path with each point's time, oldest first.
+    public func timedPath(_ id: String) -> [(t: Double, x: Double, y: Double)] {
+        points[id] ?? []
+    }
+
+    /// How bright a trail is at its oldest end, `trailSeconds` ago, relative to its dot.
+    public static let endBrightness = 0.1
+
+    /// How bright a trail is `age` seconds back: 1 at the dot, fading linearly to
+    /// `endBrightness` at `trailSeconds` ago.
+    public static func brightness(age: Double, trailSeconds: Double) -> Double {
+        guard trailSeconds > 0 else { return 1 }
+        return 1 - (1 - endBrightness) * min(max(age / trailSeconds, 0), 1)
+    }
+
     public mutating func clear() {
         points.removeAll()
     }

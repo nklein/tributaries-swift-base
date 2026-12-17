@@ -22,7 +22,8 @@ Each is registered under both names. Ask the control plane for `dots` to get any
   lining it up with what's beneath; this doesn't change the positions it emits. Its
   settings are `rate_hz` and `radius_px`. Reset deletes every dot.
 - **`plot`**: draws each ID's position as a dot in the ID's color. Its settings are
-  `radius_px`, `labels`, and `trail_s`.
+  `radius_px`, `labels`, and `trail_s` (3 by default; 0 for none). A trail fades as it
+  goes back, to a tenth of its dot's brightness at `trail_s` ago.
 - **`timeseries/single/1`**: graphs each ID's number over the last `window_s` seconds,
   with Swift Charts. Its other settings are `y_min`, `y_max`, `line_px`, and `labels`.
 - **`pie/single/1`**: shows each ID's latest number as a slice in the ID's color, with

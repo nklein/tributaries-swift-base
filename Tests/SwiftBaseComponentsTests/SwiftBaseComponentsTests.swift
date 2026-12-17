@@ -94,8 +94,16 @@ struct PlotSinkTests {
         #expect(plot.picture(now: monotonicNow()).trails["w1"]?.isEmpty == true)
     }
 
-    @Test func noTrailsByDefault() {
+    @Test func threeSecondTrailsByDefault() throws {
         let plot = PlotSink(id: "plot#1")
+        #expect(plot.picture(now: 0).look.trailSeconds == 3)
+        try plot.configure(try parseConfig(schema: plotSchema, text: "{}"))
+        #expect(plot.picture(now: 0).look.trailSeconds == 3)
+    }
+
+    @Test func noTrailsWhenTrailSecondsIsZero() throws {
+        let plot = PlotSink(id: "plot#1")
+        try plot.configure(try parseConfig(schema: plotSchema, text: "{\"trail_s\": 0}"))
         plot.receive(frame(["w1": [0.1, 0.2]]))
         #expect(plot.picture(now: monotonicNow()).trails.isEmpty)
     }

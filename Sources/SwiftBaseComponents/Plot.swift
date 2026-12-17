@@ -14,8 +14,8 @@ let plotSchema: JSONValue = [
             "description": "How big the dots are drawn, in pixels.",
         ],
         "trail_s": [
-            "type": "number", "minimum": 0, "maximum": 60, "default": 0,
-            "description": "Seconds of each dot's recent path to draw behind it. 0 for none.",
+            "type": "number", "minimum": 0, "maximum": 60, "default": 3,
+            "description": "Seconds of each dot's recent path to draw behind it, fading as it goes back. 0 for none.",
         ],
         "labels": [
             "type": "boolean", "default": true,
@@ -41,7 +41,7 @@ final class PlotSink: Sink {
     let id: String
     struct Look: Sendable, Equatable {
         var radius = 6.0
-        var trailSeconds = 0.0
+        var trailSeconds = 3.0
         var labels = true
     }
 
@@ -70,7 +70,7 @@ final class PlotSink: Sink {
     func configure(_ config: [String: JSONValue]) throws {
         let look = Look(
             radius: config["radius_px"]?.doubleValue ?? 6,
-            trailSeconds: config["trail_s"]?.doubleValue ?? 0,
+            trailSeconds: config["trail_s"]?.doubleValue ?? 3,
             labels: config["labels"]?.boolValue ?? true
         )
         state.withLock { $0.look = look }
@@ -99,12 +99,12 @@ final class PlotSink: Sink {
     }
 
     /// What one frame draws, with trails pruned to now.
-    func picture(now: Double) -> (positions: [String: (x: Double, y: Double)]?, trails: [String: [(x: Double, y: Double)]], look: Look) {
+    func picture(now: Double) -> (positions: [String: (x: Double, y: Double)]?, trails: [String: [(t: Double, x: Double, y: Double)]], look: Look) {
         state.withLock { s in
             s.trails.prune(now: now, keepSeconds: s.look.trailSeconds)
-            var trails: [String: [(x: Double, y: Double)]] = [:]
+            var trails: [String: [(t: Double, x: Double, y: Double)]] = [:]
             if s.look.trailSeconds > 0, let positions = s.positions {
-                for id in positions.keys { trails[id] = s.trails.path(id) }
+                for id in positions.keys { trails[id] = s.trails.timedPath(id) }
             }
             return (s.positions, trails, s.look)
         }
@@ -125,16 +125,23 @@ struct PlotView: View {
     }
 
     private func draw(in context: inout GraphicsContext, size: CGSize) {
-        let (positions, trails, look) = sink.picture(now: monotonicNow())
+        let now = monotonicNow()
+        let (positions, trails, look) = sink.picture(now: now)
         guard let positions else {
             drawHint("waiting for frames", in: &context, size: size)
             return
         }
         let square = UnitSquare(size: size)
         for (id, path) in trails where path.count > 1 {
-            var line = Path()
-            line.addLines(path.map { square.toView(CGPoint(x: $0.x, y: $0.y)) })
-            context.stroke(line, with: .color(IDColor.color(for: id)), lineWidth: 2)
+            let color = IDColor.color(for: id)
+            // One line per step, each as bright as its middle's age. On the black
+            // background, opacity is brightness.
+            for (a, b) in zip(path, path.dropFirst()) {
+                var line = Path()
+                line.addLines([square.toView(CGPoint(x: a.x, y: a.y)), square.toView(CGPoint(x: b.x, y: b.y))])
+                let brightness = Trails.brightness(age: now - (a.t + b.t) / 2, trailSeconds: look.trailSeconds)
+                context.stroke(line, with: .color(color.opacity(brightness)), style: StrokeStyle(lineWidth: 2, lineCap: .round))
+            }
         }
         let r = look.radius
         for id in positions.keys.sorted() {

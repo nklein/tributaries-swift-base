@@ -58,6 +58,20 @@ struct TrailsTests {
         trails.prune(now: 100, keepSeconds: 0)
         #expect(trails.path("a").map(\.x) == [0.1])
     }
+
+    @Test func fadeToATenthAtTrailSeconds() {
+        #expect(Trails.brightness(age: 0, trailSeconds: 3) == 1)
+        #expect(abs(Trails.brightness(age: 1.5, trailSeconds: 3) - 0.55) < 1e-12)
+        #expect(abs(Trails.brightness(age: 3, trailSeconds: 3) - 0.1) < 1e-12)
+        #expect(abs(Trails.brightness(age: 10, trailSeconds: 3) - 0.1) < 1e-12)  // not pruned yet
+    }
+
+    @Test func timedPathKeepsEachPointsTime() {
+        var trails = Trails()
+        trails.add(0, ["a": (0.1, 0.1)])
+        trails.add(1, ["a": (0.2, 0.2)])
+        #expect(trails.timedPath("a").map(\.t) == [0, 1])
+    }
 }
 
 private func flat(_ segments: [[History.Point]]) -> [[[Double]]] {
